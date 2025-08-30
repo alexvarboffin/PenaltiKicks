@@ -1,38 +1,24 @@
 package com.example.penaltikicks
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import com.example.penaltikicks.game.AssetManager
-import com.example.penaltikicks.game.GameViewModel
-import com.example.penaltikicks.game.SoundManager
+import androidx.compose.runtime.*
 import com.example.penaltikicks.ui.screens.GameScreen
 import com.example.penaltikicks.ui.screens.MenuScreen
 
+sealed class Screen {
+    object Menu : Screen()
+    object Game : Screen()
+}
+
 @Composable
 fun App() {
-    val context = LocalContext.current
-    
-    // Load all assets and initialize managers once
-    AssetManager.LoadAssets(context)
-    
-    LaunchedEffect(Unit) {
-        SoundManager.initialize(context.applicationContext)
-    }
+    var currentScreen by remember { mutableStateOf<Screen>(Screen.Menu) }
 
-    val navController = rememberNavController()
-    val gameViewModel: GameViewModel = viewModel()
-
-    NavHost(navController = navController, startDestination = "menu") {
-        composable("menu") {
-            MenuScreen(navController = navController, viewModel = gameViewModel)
+    when (currentScreen) {
+        is Screen.Menu -> {
+            MenuScreen(onNavigateToGame = { currentScreen = Screen.Game })
         }
-        composable("game") {
-            GameScreen(navController = navController, viewModel = gameViewModel)
+        is Screen.Game -> {
+            GameScreen(onNavigateToMenu = { currentScreen = Screen.Menu })
         }
     }
 }

@@ -1,0 +1,11 @@
+# Assumptions
+
+1.  **Project Base:** The migration will happen inside the existing `./app` Android module, not in a new `./android-app` directory. The existing structure will be modified to fit the new requirements.
+2.  **Game Logic:** The core game logic from `js/main.js` will be manually translated to Kotlin. Since a direct 1:1 transpilation is not feasible, the behavior will be replicated based on functional observation.
+3.  **Asset Conversion:** All PNG/JPG assets will be converted to WEBP for better performance and smaller size, and placed in `res/drawable-nodpi` to prevent automatic scaling. Fonts (`.woff2`) will be converted to a compatible format like TTF and placed in `res/font`. This conversion is assumed to be done by an external tool.
+4.  **3D Rendering:** The usage of `Three.js` is assumed to be for minor visual effects. The primary game is 2D. The port will focus on a high-fidelity 2D implementation on a Compose Canvas. 3D effects will be simplified or omitted, which will be documented in `LIMITATIONS.md`.
+5.  **UI Recreation:** The UI elements (buttons, menus) seen in the HTML5 version will be recreated using standard Jetpack Compose `Button`, `Image`, and `Text` composables, not rendered on the game canvas itself.
+6.  **Sprite Animations:** Image sequences in folders (e.g., `gk_idle`) will be treated as individual frames for sprite-based animation. They will be loaded as a series of `ImageBitmap`s. The loader assumes a sequential naming convention (e.g., `anim_name_0`, `anim_name_1`, ...) and stops when a frame is not found.
+7.  **Background Scaling:** The background image on the `Canvas` is drawn to fill the screen while maintaining its aspect ratio, mimicking `ContentScale.Crop`. This is handled by a custom utility function.
+8.  **Initial Positions:** The initial positions of the ball and goalkeeper are estimated and set within the `GameViewModel`. These are not yet derived from the original game's logic.
+9.  **Input-to-Physics:** The swipe gesture vector is scaled by a constant (`DRAG_SENSITIVITY`) to determine the initial velocity of the ball. This is a simplification of real-world physics.

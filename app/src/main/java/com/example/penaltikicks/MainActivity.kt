@@ -3,40 +3,62 @@ package com.example.penaltikicks
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.example.penaltikicks.game.SoundManager
-import com.example.penaltikicks.ui.theme.PenaltyKicksTheme
+import androidx.compose.ui.platform.LocalContext
+import com.example.penaltikicks.game.AssetLoader
+import com.example.penaltikicks.game.Audio
+import com.example.penaltikicks.ui.theme.PenaltiKicksTheme
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            PenaltyKicksTheme {
+            PenaltiKicksTheme {
+                var isLoading by remember { mutableStateOf(true) }
+                val context = LocalContext.current
+
+                LaunchedEffect(Unit) {
+                    launch {
+                        AssetLoader.loadAndCacheAssets(context)
+                        Audio.initialize(context)
+                        isLoading = false
+                    }
+                }
+
                 Surface(
-                    modifier = Modifier.Companion.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    App()
+                    if (isLoading) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator()
+                        }
+                    } else {
+                        App()
+                    }
                 }
             }
         }
     }
 
-    override fun onPause() {
-        super.onPause()
-        SoundManager.pauseMusic()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        SoundManager.playMusic()
+    override fun onStop() {
+        super.onStop()
+        Audio.pauseMusic() // Pause music when the app is not visible
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        SoundManager.release()
+        Audio.release() // Release all audio resources
     }
 }

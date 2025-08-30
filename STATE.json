@@ -1,0 +1,30 @@
+{
+  "currentStep": "implement_ui_overlay",
+  "decisions": [
+    "Project structure will be based on the existing `./app` module.",
+    "Using Jetpack Compose BOM for managing Compose library versions.",
+    "Using Media3 for audio.",
+    "Assets are mapped in ASSET_MAP.json and assumed to be converted to target formats (WEBP, TTF).",
+    "Asset loading is handled asynchronously on app start with a loading screen.",
+    "Audio is managed via a singleton `Audio.kt` with SoundPool for SFX and ExoPlayer for music, controlled by MainActivity's lifecycle.",
+    "Navigation is handled by a simple state-based navigation system in App.kt.",
+    "Game state is managed by a `GameViewModel` and exposed via a `StateFlow`.",
+    "A game loop in the ViewModel updates the state at a fixed interval, driving animations and physics.",
+    "User input is captured via `detectDragGestures` and translated into a velocity vector for the ball.",
+    "Collision detection is done using Rect overlaps, and goalkeeper AI is a simple reaction to the shot."
+  ],
+  "assetMapHash": "...",
+  "versions": {
+    "kotlin": "1.9.23",
+    "compose_bom": "2024.02.02",
+    "media3": "1.3.1",
+    "minSdk": 24,
+    "targetSdk": 34,
+    "compileSdk": 34
+  },
+  "unresolved": [
+    "Exact mechanics of Three.js usage.",
+    "More advanced Goalkeeper AI.",
+    "Precise collision detection boundaries (e.g., for posts)."
+  ]
+}
