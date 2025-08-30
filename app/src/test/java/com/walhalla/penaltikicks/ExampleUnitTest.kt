@@ -1,4 +1,4 @@
-package com.walhalla.penaltikicks
+package com.example.penaltikicks
 
 import org.junit.Test
 
