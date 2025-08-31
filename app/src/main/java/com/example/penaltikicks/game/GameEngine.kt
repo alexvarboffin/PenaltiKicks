@@ -21,15 +21,20 @@ fun GameEngine() {
 
     val gameState by gameViewModel.state.collectAsState()
 
-    when (gameState.status) {
-        GameStatus.MENU -> {
-            MenuScreen(gameState, gameViewModel::onPlayClicked)
-        }
-        GameStatus.PLAY -> {
-            // PlayScreen will be implemented here
-        }
-        GameStatus.RESULT -> {
-            // ResultScreen will be implemented here
+    if (gameState.isLoading) {
+        // Show a loading screen or an empty box
+        Box(modifier = Modifier.fillMaxSize())
+    } else {
+        when (gameState.status) {
+            GameStatus.MENU -> {
+                MenuScreen(gameState, gameViewModel::onPlayClicked)
+            }
+            GameStatus.PLAY -> {
+                // PlayScreen will be implemented here
+            }
+            GameStatus.RESULT -> {
+                // ResultScreen will be implemented here
+            }
         }
     }
 }

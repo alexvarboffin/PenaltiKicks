@@ -30,6 +30,7 @@ data class Goalie(
 )
 
 data class GameState(
+    var isLoading: Boolean = true,
     var status: GameStatus = GameStatus.MENU,
     var background: ImageBitmap? = null,
     var playButton: ImageBitmap? = null,

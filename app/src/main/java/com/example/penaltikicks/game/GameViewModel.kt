@@ -1,8 +1,17 @@
 package com.example.penaltikicks.game
 
 import android.content.Context
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.penaltikicks.R
@@ -10,18 +19,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import android.graphics.BitmapFactory
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.paint
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.foundation.clickable
-import androidx.compose.ui.Alignment
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 
 class GameViewModel : ViewModel() {
 
@@ -29,10 +26,13 @@ class GameViewModel : ViewModel() {
     val state = _state.asStateFlow()
 
     fun loadAssets(context: Context) {
-        _state.value = _state.value.copy(
-            background = context.loadImage(R.drawable.bg_menu),
-            playButton = context.loadImage(R.drawable.but_play)
-        )
+        viewModelScope.launch {
+            _state.value = _state.value.copy(
+                background = context.loadImage(R.drawable.bg_menu),
+                playButton = context.loadImage(R.drawable.but_play),
+                isLoading = false
+            )
+        }
     }
 
     fun onPlayClicked() {
@@ -55,14 +55,13 @@ fun MenuScreen(gameState: GameState, onPlayClick: () -> Unit) {
                     painter = androidx.compose.ui.graphics.painter.BitmapPainter(it),
                     contentScale = ContentScale.FillBounds
                 ),
-            contentAlignment = androidx.compose.ui.Alignment.Center
+            contentAlignment = Alignment.Center
         ) {
             gameState.playButton?.let { playButton ->
-                androidx.compose.foundation.layout.Box(
-                    modifier = Modifier
-                        .size(200.dp, 100.dp)
-                        .background(Color.Red)
-                        .clickable(onClick = onPlayClick)
+                Image(
+                    bitmap = playButton,
+                    contentDescription = "Play Button",
+                    modifier = Modifier.clickable(onClick = onPlayClick)
                 )
             }
         }
